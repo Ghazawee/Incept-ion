@@ -19,8 +19,6 @@ re: down
 clean: down
 	@printf "Cleaning ${NAME}...\n"
 	@docker system prune -a
-	@sudo rm -rf ~/data/wordpress/*
-	@sudo rm -rf ~/data/mariadb/*
 fclean: down
 	@printf "Force cleaning all\n"
 	@docker stop $$(docker ps -qa) 2>/dev/null || true

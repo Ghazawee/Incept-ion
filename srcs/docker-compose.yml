@@ -5,6 +5,7 @@ services:
     build:
       context: .
       dockerfile: requirements/nginx/Dockerfile
+    image: nginx
     container_name: nginx
     depends_on:
       - wordpress
@@ -28,6 +29,7 @@ services:
         DB_USER: ${DB_USER}
         DB_PASS: ${DB_PASS}
         DB_ROOT: ${DB_ROOT}
+    image: mariadb
     container_name: mariadb
     networks:
       - inception
@@ -43,6 +45,7 @@ services:
         DB_NAME: ${DB_NAME}
         DB_USER: ${DB_USER}
         DB_PASS: ${DB_PASS}
+    image: wordpress
     container_name: wordpress
     depends_on:
       - mariadb
@@ -67,12 +70,14 @@ services:
 
 volumes:
   wp-volume:
+    driver: local
     driver_opts:
       o: bind
       type: none
       device: /home/${USER}/data/wordpress
 
   db-volume:
+    driver: local
     driver_opts:
       o: bind
       type: none
